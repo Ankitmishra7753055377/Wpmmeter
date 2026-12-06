@@ -1,0 +1,6 @@
+{
+  "name": "WPM Meter",
+  "description": "Free 100% client-side typing speed test in 11 languages with Hindi Kruti Dev, Mangal & Inscript keyboards, India exam presets, AI passage generation, and AI Coach reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

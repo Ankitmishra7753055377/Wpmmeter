@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-devanagari: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    --font-bengali: 'Noto Sans Bengali', 'Inter', sans-serif;
+    --font-arabic: 'Noto Sans Arabic', 'Inter', sans-serif;
+    --font-urdu: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Raised boxy card style matching WPM Meter design system */
+.wpm-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.dark .wpm-card {
+  background: linear-gradient(180deg, #14141A 0%, #101014 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.wpm-card-interactive:hover {
+  border-color: rgba(48, 128, 255, 0.42);
+  box-shadow: 0 4px 14px rgba(48, 128, 255, 0.12), 0 14px 32px -10px rgba(0, 212, 161, 0.14);
+  transform: translateY(-2px);
+}
+
+.dark .wpm-card-interactive:hover {
+  background: linear-gradient(180deg, #18181F 0%, #121218 100%);
+  border-color: rgba(48, 128, 255, 0.48);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(48, 128, 255, 0.14), 0 0 18px rgba(0, 212, 161, 0.08);
+  transform: translateY(-2px);
+}
+
+.wpm-surface-elevated {
+  background-color: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .wpm-surface-elevated {
+  background-color: #18181F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Multilingual script fonts */
+.font-script-latin {
+  font-family: var(--font-mono);
+}
+
+.font-script-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+.font-script-bengali {
+  font-family: var(--font-bengali);
+}
+
+.font-script-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-script-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2.35 !important;
+}
+
+/* Smooth cursor pulse for active typing character */
+@keyframes caretPulse {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.typing-caret {
+  animation: caretPulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret {
+    animation: none;
+  }
+  .wpm-card,
+  .wpm-card-interactive {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Subtle custom scrollbar for passage box */
+.passage-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.passage-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.passage-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+.dark .passage-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14);
+}
